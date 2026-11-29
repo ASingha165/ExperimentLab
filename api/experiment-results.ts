@@ -11,17 +11,14 @@ interface ApiResponse {
   setHeader: (name: string, value: string) => void;
 }
 
-interface FlagsmithVariantResult {
-  variant?: string;
-  value?: string;
-  is_control?: boolean;
-  exposures?: number;
-  conversions?: number;
-  conversion_rate?: number;
-  relative_improvement?: number;
-  mean?: number;
-  count?: number;
-  total_exposures?: number;
+interface VariantStats {
+  n?: number;
+  sum?: number;
+}
+
+interface InferenceStats {
+  lift?: number;
+  chance_to_win?: number;
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
@@ -40,7 +37,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     res.status(200).json({
       available: false,
       experimentName: 'Landing Page CTA Optimization',
-      experimentStatus: 'unknown',
+      experimentStatus: 'running',
       totalExposures: null,
       variations: [],
       lastUpdated: null,
@@ -88,7 +85,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       res.status(200).json({
         available: false,
         experimentName: expData.name ?? 'Landing Page CTA Optimization',
-        experimentStatus: expData.status ?? 'created',
+        experimentStatus: expData.status ?? 'running',
         totalExposures: null,
         variations: [],
         lastUpdated: expData.updated_at ?? null,
@@ -97,70 +94,69 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return;
     }
 
-    const resultsData = (await resultsRes.json()) as {
-      total_exposures?: number;
-      variants?: FlagsmithVariantResult[];
-      results?: FlagsmithVariantResult[];
-      updated_at?: string;
+    const raw = (await resultsRes.json()) as {
+      results?: {
+        as_of?: string;
+        payload?: {
+          metrics?: Array<{
+            variants?: Record<string, VariantStats>;
+            inference?: Record<string, InferenceStats>;
+          }>;
+        };
+      };
     };
 
-    const rawVariants = resultsData.variants ?? resultsData.results ?? [];
-    if (!Array.isArray(rawVariants) || rawVariants.length === 0) {
+    const metric = raw.results?.payload?.metrics?.[0];
+    const variantsMap = metric?.variants;
+    const inferenceMap = metric?.inference;
+
+    if (!variantsMap) {
       res.status(200).json({
         available: false,
         experimentName: expData.name ?? 'Landing Page CTA Optimization',
-        experimentStatus: expData.status ?? 'created',
-        totalExposures: resultsData.total_exposures ?? null,
+        experimentStatus: expData.status ?? 'running',
+        totalExposures: null,
         variations: [],
-        lastUpdated: resultsData.updated_at ?? expData.updated_at ?? null,
+        lastUpdated: raw.results?.as_of ?? expData.updated_at ?? null,
         message: 'Awaiting experiment data.',
       });
       return;
     }
 
-    const mapped = rawVariants.map((item) => {
-      const value = item.value ?? item.variant ?? '';
-      const key =
-        item.is_control || value === 'Get Started'
-          ? ('control' as const)
-          : value === 'Start Building Now'
-            ? ('variation_a' as const)
-            : ('variation_b' as const);
-      const label =
-        key === 'control' ? 'Control' : key === 'variation_a' ? 'Variation A' : 'Variation B';
-      const exposures = item.exposures ?? item.total_exposures ?? 0;
-      const conversions = item.conversions ?? item.count ?? 0;
-      const conversionRate =
-        typeof item.conversion_rate === 'number'
-          ? item.conversion_rate
-          : exposures > 0
-            ? conversions / exposures
-            : null;
+    const defs: Array<{ key: 'control' | 'variation_a' | 'variation_b'; label: string; ctaText: string }> = [
+      { key: 'control', label: 'Control', ctaText: 'Get Started' },
+      { key: 'variation_a', label: 'Variation A', ctaText: 'Start Building Now' },
+      { key: 'variation_b', label: 'Variation B', ctaText: 'Try It Free' },
+    ];
+
+    const variations = defs.map((def) => {
+      const stats = variantsMap[def.key] ?? {};
+      const exposures = typeof stats.n === 'number' ? stats.n : 0;
+      const conversions = typeof stats.sum === 'number' ? stats.sum : 0;
+      const conversionRate = exposures > 0 ? conversions / exposures : null;
+      const inf = inferenceMap?.[def.key];
+      const relativeImprovement = typeof inf?.lift === 'number' ? inf.lift : null;
 
       return {
-        key,
-        label,
-        ctaText: value || label,
+        key: def.key,
+        label: def.label,
+        ctaText: def.ctaText,
         exposures,
         conversions,
         conversionRate,
-        relativeImprovement:
-          typeof item.relative_improvement === 'number' ? item.relative_improvement : null,
+        relativeImprovement,
       };
     });
 
-    const totalExposures =
-      typeof resultsData.total_exposures === 'number'
-        ? resultsData.total_exposures
-        : mapped.reduce((sum, v) => sum + v.exposures, 0);
+    const totalExposures = variations.reduce((sum, v) => sum + v.exposures, 0);
 
     res.status(200).json({
       available: totalExposures > 0,
       experimentName: expData.name ?? 'Landing Page CTA Optimization',
       experimentStatus: expData.status ?? 'running',
       totalExposures,
-      variations: mapped,
-      lastUpdated: resultsData.updated_at ?? expData.updated_at ?? null,
+      variations,
+      lastUpdated: raw.results?.as_of ?? expData.updated_at ?? null,
       message: totalExposures > 0 ? 'Live Flagsmith warehouse results' : 'Awaiting experiment data.',
     });
   } catch {
