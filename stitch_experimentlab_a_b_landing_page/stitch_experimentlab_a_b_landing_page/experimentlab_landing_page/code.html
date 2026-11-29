@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExperimentLab — Live Flagsmith Experimentation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .hero-atmosphere {
+      background-image:
+        radial-gradient(60% 50% at 50% 0%, rgba(37, 99, 235, 0.06) 0%, rgba(255, 255, 255, 0) 100%),
+        linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
+    }
+    @keyframes subtle-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-enter {
+      animation: subtle-fade-up 240ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface-container-lowest text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest/95 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#top" class="inline-flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2" aria-label="ExperimentLab home">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary shadow-sm" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"></path>
+            <path d="M10 3v5.4a2 2 0 0 1-.4 1.2L5.2 15.8A2 2 0 0 0 6.8 19h10.4a2 2 0 0 0 1.6-3.2l-4.4-6.2a2 2 0 0 1-.4-1.2V3"></path>
+            <path d="M8 14h8"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">ExperimentLab</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#experiment-panel" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change rounded px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-md">Experiment</span>
+        </a>
+        <a href="#conversion-model" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change rounded px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-md">How it works</span>
+        </a>
+        <a href="#analytics" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change rounded px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-md">Analytics</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: badge-status -->
+        <span id="nav-sdk-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 text-light-on-surface-variant">
+          <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+          <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Flagsmith Ready</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-atmosphere border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 py-14 md:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Hero Copy & Primary CTA -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg animate-enter">
+            <div class="inline-flex items-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1 shadow-sm">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">flag: hero_cta_copy</span>
+              <span class="text-light-outline-variant" aria-hidden="true">|</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Live A/B Experiment</span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Small changes. Measurable growth.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              This landing page is participating in a live A/B experiment powered by Flagsmith Experimentation. Your primary call-to-action is evaluated remotely and paired with exposure and conversion telemetry.
+            </p>
+
+            <!-- Primary Flagsmith-Controlled CTA Region -->
+            <div class="w-full flex flex-col items-start gap-gutter-md pt-gutter-xs" aria-live="polite">
+              <!-- Active / Default CTA State -->
+              <div id="cta-active-wrapper" class="flex flex-wrap items-center gap-gutter-md">
+                <!-- COMPONENT: button-primary -->
+                <button id="primary-experiment-cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-flagsmith-flag="hero_cta_copy" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded bg-light-primary px-6 py-3.5 text-light-on-primary shadow-sm transition-[background-color,transform,box-shadow] duration-state-change ease-state-change hover:bg-light-primary-container hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.98]">
+                  <span id="primary-cta-label" class="font-label text-label-lg" data-design-text-token="label-lg">Start free trial</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <span id="cta-feedback-text" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  CTA copy controlled by Flagsmith flag <code class="font-mono text-mono-sm text-light-on-surface">hero_cta_copy</code>
+                </span>
+              </div>
+
+              <!-- Loading State (Hidden by default, toggled via state inspector or async fetch) -->
+              <div id="cta-loading-wrapper" class="hidden flex flex-wrap items-center gap-gutter-md" aria-busy="true">
+                <!-- COMPONENT: button-primary-disabled -->
+                <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-gutter-sm rounded bg-light-surface-container-high px-6 py-3.5 text-light-outline cursor-not-allowed">
+                  <span class="w-4 h-4 rounded-full border-2 border-light-outline border-t-transparent animate-spin" aria-hidden="true"></span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Loading variation…</span>
+                </button>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Waiting for Flagsmith SDK evaluation…
+                </span>
+              </div>
+
+              <!-- Error State (Hidden by default, shown when SDK fails) -->
+              <div id="cta-error-wrapper" class="hidden w-full max-w-xl">
+                <!-- COMPONENT: alert-error -->
+                <div role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md rounded-md border border-light-error bg-light-error-container px-4 py-3 text-light-on-error-container">
+                  <div class="flex items-start sm:items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+                    <span class="font-body text-body-sm" data-design-text-token="body-sm">
+                      Flagsmith SDK could not resolve <code class="font-mono text-mono-sm">hero_cta_copy</code>. Rendering safe fallback CTA.
+                    </span>
+                  </div>
+                  <button id="retry-flagsmith-btn" type="button" class="self-start sm:self-center shrink-0 inline-flex items-center justify-center rounded border border-light-error bg-light-surface-container-lowest px-3 py-1.5 text-light-error transition-colors duration-state-change ease-state-change hover:bg-light-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Retry</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experiment Information Panel -->
+          <div id="experiment-panel" class="lg:col-span-5 animate-enter">
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <!-- SLOT: header -->
+              <header class="flex items-start justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+                <div>
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Experiment status</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Flagsmith SDK state</p>
+                </div>
+                <span id="panel-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 text-light-on-surface-variant shrink-0">
+                  <span id="panel-status-dot" class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                  <span id="panel-status-label" class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Awaiting SDK</span>
+                </span>
+              </header>
+
+              <!-- SLOT: body -->
+              <dl class="grid grid-cols-1 gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-md py-1.5">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Feature flag</dt>
+                  <dd class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">hero_cta_copy</dd>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md py-1.5 border-t border-light-outline-variant">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Assigned variation</dt>
+                  <dd id="assigned-variation-value" class="font-mono text-mono-md text-light-on-surface text-right" data-design-text-token="mono-md">
+                    Unassigned (SDK pending)
+                  </dd>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md py-1.5 border-t border-light-outline-variant">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Allocation source</dt>
+                  <dd class="font-body text-body-sm text-light-on-surface text-right" data-design-text-token="body-sm">Flagsmith Remote Config</dd>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md py-1.5 border-t border-light-outline-variant">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Conversion event</dt>
+                  <dd class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">cta_clicked</dd>
+                </div>
+              </dl>
+
+              <!-- State Preview Controls (for inspecting Loading & Error UI states without simulating results) -->
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Inspect UI state:</span>
+                <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5" role="group" aria-label="Inspect SDK UI state">
+                  <button type="button" data-state-trigger="default" class="state-toggle-btn rounded-sm px-2.5 py-1 font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-sm">Default</span>
+                  </button>
+                  <button type="button" data-state-trigger="loading" class="state-toggle-btn rounded-sm px-2.5 py-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-sm">Loading</span>
+                  </button>
+                  <button type="button" data-state-trigger="error" class="state-toggle-btn rounded-sm px-2.5 py-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-sm">Error</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conversion Explanation Section -->
+    <section id="conversion-model" class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 py-14 md:py-20">
+        <div class="max-w-2xl mb-10 flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+            How conversion tracking works
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Every visitor session follows a deterministic lifecycle from flag evaluation to conversion attribution. No variation is hardcoded in the client bundle.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Step 1 -->
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="h-full rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">1. Remote flag evaluation</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              On page load, Flagsmith evaluates <code class="font-mono text-mono-sm text-light-on-surface">hero_cta_copy</code> for the current identity and returns the assigned variation.
+            </p>
+          </article>
+
+          <!-- Step 2 -->
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="h-full rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">2. Exposure logging</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Once the primary CTA renders with the resolved text, an exposure is recorded against that variation so denominator counts remain accurate.
+            </p>
+          </article>
+
+          <!-- Step 3 -->
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="h-full rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ads_click</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">3. Conversion attribution</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Clicking the primary CTA dispatches a <code class="font-mono text-mono-sm text-light-on-surface">cta_clicked</code> conversion event linked directly to the active variation.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Small Analytics Section -->
+    <section id="analytics" class="bg-light-surface">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 py-14 md:py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Exposure &amp; conversion telemetry
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Live metrics populate from your connected Flagsmith analytics pipeline. No synthetic data is simulated in the browser.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">
+            Pipeline: awaiting Flagsmith environment ID
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Metric 1: Exposures -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total exposures</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">bar_chart</span>
+            </div>
+            <div>
+              <p id="metric-exposures" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">—</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Recorded on flag evaluation</p>
+            </div>
+          </article>
+
+          <!-- Metric 2: Conversions -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">CTA conversions</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">conversion_path</span>
+            </div>
+            <div>
+              <p id="metric-conversions" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">—</p>
+              <p id="metric-conversions-note" class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">
+                Local session clicks: <span id="session-click-count" class="font-mono text-mono-sm text-light-on-surface tabular-nums">0</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- Metric 3: Conversion Rate -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Conversion rate</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">percent</span>
+            </div>
+            <div>
+              <p id="metric-rate" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">—</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Conversions / exposures</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">ExperimentLab</span>
+        <span class="text-light-outline-variant" aria-hidden="true">·</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Flagsmith Experimentation Demo</span>
+      </div>
+      <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+        Flag key: hero_cta_copy
+      </p>
+    </div>
+  </footer>
+
+  <!-- Application Code: Editable CTA & Flagsmith Integration Layer -->
+  <script>
+    (function () {
+      /**
+       * Editable CTA configuration.
+       * Update DEFAULT_CTA_TEXT here to change the fallback CTA copy in application code.
+       * When Flagsmith is initialized with a valid environmentID, the resolved value of
+       * FLAG_KEY replaces this copy dynamically without hardcoding variation allocation.
+       */
+      const EXPERIMENT_CONFIG = {
+        flagKey: "hero_cta_copy",
+        defaultCtaText: "Start free trial",
+        conversionEventName: "cta_clicked",
+      };
+
+      const elements = {
+        ctaButton: document.getElementById("primary-experiment-cta"),
+        ctaLabel: document.getElementById("primary-cta-label"),
+        ctaActiveWrapper: document.getElementById("cta-active-wrapper"),
+        ctaLoadingWrapper: document.getElementById("cta-loading-wrapper"),
+        ctaErrorWrapper: document.getElementById("cta-error-wrapper"),
+        retryBtn: document.getElementById("retry-flagsmith-btn"),
+        panelStatusLabel: document.getElementById("panel-status-label"),
+        panelStatusDot: document.getElementById("panel-status-dot"),
+        assignedVariation: document.getElementById("assigned-variation-value"),
+        sessionClickCount: document.getElementById("session-click-count"),
+        stateButtons: document.querySelectorAll(".state-toggle-btn"),
+      };
+
+      let sessionClicks = 0;
+
+      // Apply editable default CTA text from application code
+      if (elements.ctaLabel) {
+        elements.ctaLabel.textContent = EXPERIMENT_CONFIG.defaultCtaText;
+      }
+
+      /**
+       * Public integration hook for Flagsmith SDK.
+       * Call window.ExperimentLab.setUIState("default", { variation, ctaText })
+       * once your Flagsmith client resolves.
+       */
+      function setUIState(mode, payload) {
+        const state = payload || {};
+
+        elements.ctaActiveWrapper.classList.toggle("hidden", mode !== "default");
+        elements.ctaLoadingWrapper.classList.toggle("hidden", mode !== "loading");
+        elements.ctaErrorWrapper.classList.toggle("hidden", mode !== "error");
+
+        // Update state inspector button styles
+        elements.stateButtons.forEach((btn) => {
+          const isActive = btn.getAttribute("data-state-trigger") === mode;
+          btn.classList.toggle("bg-light-surface-container-lowest", isActive);
+          btn.classList.toggle("text-light-on-surface", isActive);
+          btn.classList.toggle("shadow-sm", isActive);
+          btn.classList.toggle("text-light-on-surface-variant", !isActive);
+        });
+
+        if (mode === "loading") {
+          elements.panelStatusLabel.textContent = "Loading SDK";
+          elements.panelStatusDot.className = "w-1.5 h-1.5 rounded-full bg-light-outline animate-pulse";
+          elements.assignedVariation.textContent = "Evaluating…";
+        } else if (mode === "error") {
+          elements.panelStatusLabel.textContent = "SDK error";
+          elements.panelStatusDot.className = "w-1.5 h-1.5 rounded-full bg-light-error";
+          elements.assignedVariation.textContent = "Unavailable (fallback)";
+        } else {
+          if (state.variation) {
+            elements.panelStatusLabel.textContent = "Connected";
+            elements.panelStatusDot.className = "w-1.5 h-1.5 rounded-full bg-success";
+            elements.assignedVariation.textContent = String(state.variation);
+          } else {
+            elements.panelStatusLabel.textContent = "Awaiting SDK";
+            elements.panelStatusDot.className = "w-1.5 h-1.5 rounded-full bg-light-primary";
+            elements.assignedVariation.textContent = "Unassigned (SDK pending)";
+          }
+          if (typeof state.ctaText === "string" && state.ctaText.trim().length > 0) {
+            elements.ctaLabel.textContent = state.ctaText;
+          } else {
+            elements.ctaLabel.textContent = EXPERIMENT_CONFIG.defaultCtaText;
+          }
+        }
+      }
+
+      // Wire UI state inspector buttons
+      elements.stateButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetState = btn.getAttribute("data-state-trigger");
+          setUIState(targetState);
+        });
+      });
+
+      // Wire Retry button in Error state
+      if (elements.retryBtn) {
+        elements.retryBtn.addEventListener("click", () => {
+          setUIState("loading");
+          // Hook point: re-invoke flagsmith.getFlags() here when SDK is connected.
+        });
+      }
+
+      // Track local CTA interaction without fabricating Flagsmith conversion analytics
+      if (elements.ctaButton) {
+        elements.ctaButton.addEventListener("click", () => {
+          sessionClicks += 1;
+          if (elements.sessionClickCount) {
+            elements.sessionClickCount.textContent = String(sessionClicks);
+          }
+        });
+      }
+
+      window.ExperimentLab = {
+        config: EXPERIMENT_CONFIG,
+        setUIState: setUIState,
+      };
+    })();
+  </script>
+
+
+</body></html>

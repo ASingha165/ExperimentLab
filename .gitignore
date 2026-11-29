@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vercel/
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+
+# Local Flagsmith CLI config
+flagsmith.json
+
+# Logs & editor
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
